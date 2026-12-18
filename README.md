@@ -1,7 +1,5 @@
 # Minesweeper-AI-Project
 
-Minesweeper AI Project
-
 Our Final AI continuously scans the board to calculate each tile's effective label, which is equal to tile number - flagged neighbors. If this label is 0, all unflagged covered neighbors are appended to the safe list. If the label equals the number of unflagged covered neighbors, those neighbors are flagged as mines. The board loops until no new information is found.
 
 To handle complex situations when this basic logic stalls, we implemented a subset pattern recognition algorithm. The AI collects "frontier" tiles and compares them 1-on-1. If the unflagged neighbors of Tile A form a proper subset of Tile B's neighbors, we calculate the difference in their effective labels. If the difference is 0, Tile B's exclusive neighbors are safe; if the difference equals the number of those exclusive neighbors, they are guaranteed mines. This efficiently handles classic 1-1 and 1-2 patterns and drastically improves our Expert difficulty completion rate. 
